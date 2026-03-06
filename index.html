@@ -1,0 +1,1517 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🚀 Matemáticas 6° – ¡Yo Puedo!</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --amarillo: #FFD93D;
+    --naranja: #FF6B35;
+    --azul: #4ECDC4;
+    --morado: #A855F7;
+    --verde: #6BCB77;
+    --rojo: #FF6B6B;
+    --rosa: #FF9EBC;
+    --fondo: #0F0F1A;
+    --carta: #1A1A2E;
+    --texto: #F0F0F0;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--fondo);
+    font-family: 'Nunito', sans-serif;
+    color: var(--texto);
+    overflow-x: hidden;
+  }
+
+  /* ── ESTRELLAS DE FONDO ── */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image:
+      radial-gradient(1px 1px at 10% 20%, rgba(255,255,255,.4) 0%, transparent 100%),
+      radial-gradient(1px 1px at 40% 60%, rgba(255,255,255,.3) 0%, transparent 100%),
+      radial-gradient(1px 1px at 70% 10%, rgba(255,255,255,.5) 0%, transparent 100%),
+      radial-gradient(1px 1px at 85% 80%, rgba(255,255,255,.2) 0%, transparent 100%),
+      radial-gradient(2px 2px at 55% 35%, rgba(255,217,61,.6) 0%, transparent 100%),
+      radial-gradient(2px 2px at 25% 75%, rgba(78,205,196,.5) 0%, transparent 100%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* ── HEADER ── */
+  header {
+    position: relative;
+    text-align: center;
+    padding: 60px 20px 40px;
+    background: linear-gradient(135deg, #1A1A2E 0%, #16213E 50%, #0F3460 100%);
+    overflow: hidden;
+    z-index: 1;
+  }
+
+  header::after {
+    content: '';
+    position: absolute;
+    bottom: -2px; left: 0; right: 0;
+    height: 40px;
+    background: var(--fondo);
+    clip-path: ellipse(55% 100% at 50% 100%);
+  }
+
+  .header-emoji {
+    font-size: 4rem;
+    display: block;
+    animation: float 3s ease-in-out infinite;
+    margin-bottom: 10px;
+  }
+
+  @keyframes float {
+    0%,100% { transform: translateY(0); }
+    50% { transform: translateY(-12px); }
+  }
+
+  h1 {
+    font-family: 'Fredoka One', cursive;
+    font-size: clamp(2.2rem, 6vw, 4rem);
+    background: linear-gradient(90deg, var(--amarillo), var(--naranja), var(--rosa));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    line-height: 1.1;
+    margin-bottom: 12px;
+  }
+
+  .subtitle {
+    font-size: 1.1rem;
+    color: var(--azul);
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+
+  /* ── BARRA DE PROGRESO ── */
+  .progress-bar-wrap {
+    background: rgba(255,255,255,.1);
+    border-radius: 50px;
+    height: 18px;
+    max-width: 500px;
+    margin: 20px auto 0;
+    overflow: hidden;
+    border: 2px solid rgba(255,255,255,.15);
+  }
+
+  .progress-bar {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, var(--verde), var(--azul));
+    border-radius: 50px;
+    transition: width 0.5s ease;
+  }
+
+  .progress-text {
+    text-align: center;
+    font-size: .85rem;
+    color: var(--azul);
+    margin-top: 6px;
+    font-weight: 700;
+  }
+
+  /* ── NAVEGACIÓN ── */
+  nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(15,15,26,.95);
+    backdrop-filter: blur(10px);
+    border-bottom: 2px solid rgba(78,205,196,.3);
+    padding: 10px 16px;
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    scrollbar-width: thin;
+  }
+
+  nav button {
+    background: rgba(255,255,255,.07);
+    border: 2px solid rgba(255,255,255,.1);
+    border-radius: 50px;
+    color: var(--texto);
+    font-family: 'Nunito', sans-serif;
+    font-weight: 700;
+    font-size: .85rem;
+    padding: 8px 16px;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: all .2s;
+  }
+
+  nav button:hover,
+  nav button.active {
+    border-color: var(--azul);
+    color: var(--azul);
+    background: rgba(78,205,196,.15);
+    transform: translateY(-2px);
+  }
+
+  /* ── SECCIONES ── */
+  .section {
+    display: none;
+    padding: 40px 20px 60px;
+    max-width: 900px;
+    margin: 0 auto;
+    animation: fadeUp .4s ease;
+  }
+
+  .section.active { display: block; }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ── TARJETAS TEMA ── */
+  .topic-card {
+    background: var(--carta);
+    border-radius: 20px;
+    padding: 30px;
+    margin-bottom: 28px;
+    border: 2px solid transparent;
+    position: relative;
+    overflow: hidden;
+    transition: transform .2s, border-color .2s;
+  }
+
+  .topic-card:hover { transform: translateY(-4px); }
+
+  .topic-card.amarillo { border-color: var(--amarillo); }
+  .topic-card.naranja  { border-color: var(--naranja); }
+  .topic-card.azul     { border-color: var(--azul); }
+  .topic-card.morado   { border-color: var(--morado); }
+  .topic-card.verde    { border-color: var(--verde); }
+  .topic-card.rosa     { border-color: var(--rosa); }
+
+  .topic-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 6px;
+    height: 100%;
+    border-radius: 20px 0 0 20px;
+  }
+
+  .topic-card.amarillo::before { background: var(--amarillo); }
+  .topic-card.naranja::before  { background: var(--naranja); }
+  .topic-card.azul::before     { background: var(--azul); }
+  .topic-card.morado::before   { background: var(--morado); }
+  .topic-card.verde::before    { background: var(--verde); }
+  .topic-card.rosa::before     { background: var(--rosa); }
+
+  .card-header {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 18px;
+  }
+
+  .card-emoji {
+    font-size: 2.4rem;
+    flex-shrink: 0;
+  }
+
+  .card-title {
+    font-family: 'Fredoka One', cursive;
+    font-size: 1.6rem;
+    line-height: 1;
+  }
+
+  .card-title.amarillo { color: var(--amarillo); }
+  .card-title.naranja  { color: var(--naranja); }
+  .card-title.azul     { color: var(--azul); }
+  .card-title.morado   { color: var(--morado); }
+  .card-title.verde    { color: var(--verde); }
+  .card-title.rosa     { color: var(--rosa); }
+
+  /* ── CAJA DE "RECUERDA" ── */
+  .remember-box {
+    background: rgba(255,217,61,.1);
+    border: 2px dashed var(--amarillo);
+    border-radius: 14px;
+    padding: 14px 18px;
+    margin: 16px 0;
+    font-weight: 700;
+    font-size: .95rem;
+  }
+
+  .remember-box::before {
+    content: '💡 RECUERDA: ';
+    color: var(--amarillo);
+  }
+
+  /* ── EJEMPLOS ── */
+  .example-box {
+    background: rgba(78,205,196,.08);
+    border-left: 4px solid var(--azul);
+    border-radius: 0 14px 14px 0;
+    padding: 14px 18px;
+    margin: 16px 0;
+    font-size: .95rem;
+    line-height: 1.8;
+  }
+
+  .example-box strong { color: var(--azul); }
+
+  /* ── PASOS ── */
+  .steps {
+    counter-reset: step;
+    list-style: none;
+    margin: 16px 0;
+  }
+
+  .steps li {
+    counter-increment: step;
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+    margin-bottom: 12px;
+    font-size: .95rem;
+    line-height: 1.6;
+  }
+
+  .steps li::before {
+    content: counter(step);
+    background: var(--naranja);
+    color: white;
+    font-family: 'Fredoka One', cursive;
+    font-size: 1rem;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+
+  /* ── FÓRMULA VISUAL ── */
+  .formula-visual {
+    text-align: center;
+    padding: 20px;
+    margin: 18px 0;
+    background: rgba(168,85,247,.1);
+    border: 2px solid var(--morado);
+    border-radius: 16px;
+    font-family: 'Fredoka One', cursive;
+    font-size: 1.5rem;
+    color: var(--morado);
+    letter-spacing: 1px;
+  }
+
+  /* ── TABLA VISUAL ── */
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 16px 0;
+    border-radius: 12px;
+    overflow: hidden;
+  }
+
+  th {
+    background: rgba(78,205,196,.25);
+    color: var(--azul);
+    font-family: 'Fredoka One', cursive;
+    padding: 12px 16px;
+    text-align: center;
+    font-size: 1rem;
+  }
+
+  td {
+    padding: 10px 16px;
+    text-align: center;
+    border-bottom: 1px solid rgba(255,255,255,.07);
+    font-size: .9rem;
+  }
+
+  tr:nth-child(even) td { background: rgba(255,255,255,.04); }
+
+  /* ── SECCIÓN DE PRÁCTICA ── */
+  .practice-card {
+    background: linear-gradient(135deg, rgba(107,203,119,.1), rgba(78,205,196,.1));
+    border: 2px solid var(--verde);
+    border-radius: 20px;
+    padding: 24px;
+    margin-bottom: 20px;
+  }
+
+  .practice-num {
+    font-family: 'Fredoka One', cursive;
+    color: var(--verde);
+    font-size: 1.1rem;
+    margin-bottom: 10px;
+  }
+
+  .practice-q {
+    font-size: 1.05rem;
+    font-weight: 700;
+    margin-bottom: 16px;
+    line-height: 1.6;
+  }
+
+  .options {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .option-btn {
+    background: rgba(255,255,255,.06);
+    border: 2px solid rgba(255,255,255,.12);
+    border-radius: 12px;
+    color: var(--texto);
+    font-family: 'Nunito', sans-serif;
+    font-size: .95rem;
+    font-weight: 700;
+    padding: 12px 18px;
+    text-align: left;
+    cursor: pointer;
+    transition: all .2s;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .option-btn .opt-letter {
+    background: rgba(255,255,255,.1);
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Fredoka One', cursive;
+    flex-shrink: 0;
+    font-size: .95rem;
+  }
+
+  .option-btn:hover:not(:disabled) {
+    border-color: var(--azul);
+    background: rgba(78,205,196,.1);
+    transform: translateX(4px);
+  }
+
+  .option-btn.correct {
+    border-color: var(--verde);
+    background: rgba(107,203,119,.2);
+    color: var(--verde);
+  }
+
+  .option-btn.wrong {
+    border-color: var(--rojo);
+    background: rgba(255,107,107,.15);
+    color: var(--rojo);
+  }
+
+  .feedback {
+    margin-top: 14px;
+    padding: 12px 16px;
+    border-radius: 12px;
+    font-weight: 700;
+    display: none;
+    font-size: .95rem;
+    animation: fadeUp .3s ease;
+  }
+
+  .feedback.show { display: block; }
+  .feedback.ok  { background: rgba(107,203,119,.2); color: var(--verde); border: 2px solid var(--verde); }
+  .feedback.fail{ background: rgba(255,107,107,.15); color: var(--rojo); border: 2px solid var(--rojo); }
+
+  /* ── INSIGNIAS ── */
+  .badge-row {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin: 20px 0;
+  }
+
+  .badge {
+    background: rgba(255,255,255,.07);
+    border: 2px solid rgba(255,255,255,.15);
+    border-radius: 50px;
+    padding: 8px 16px;
+    font-size: .85rem;
+    font-weight: 700;
+    transition: all .3s;
+  }
+
+  .badge.earned {
+    background: rgba(255,217,61,.2);
+    border-color: var(--amarillo);
+    color: var(--amarillo);
+    animation: pop .3s ease;
+  }
+
+  @keyframes pop {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.15); }
+    100% { transform: scale(1); }
+  }
+
+  /* ── SCORE ── */
+  .score-display {
+    text-align: center;
+    font-family: 'Fredoka One', cursive;
+    font-size: 1.4rem;
+    color: var(--amarillo);
+    margin: 16px 0;
+  }
+
+  /* ── PÁGINA HOME ── */
+  .home-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 16px;
+    margin-top: 30px;
+  }
+
+  .home-card {
+    background: var(--carta);
+    border-radius: 18px;
+    padding: 24px 18px;
+    text-align: center;
+    border: 2px solid transparent;
+    cursor: pointer;
+    transition: all .25s;
+    text-decoration: none;
+    display: block;
+  }
+
+  .home-card:hover {
+    transform: translateY(-6px) scale(1.02);
+    box-shadow: 0 12px 30px rgba(0,0,0,.4);
+  }
+
+  .home-card.c1 { border-color: var(--naranja); }
+  .home-card.c2 { border-color: var(--morado); }
+  .home-card.c3 { border-color: var(--azul); }
+  .home-card.c4 { border-color: var(--verde); }
+  .home-card.c5 { border-color: var(--rosa); }
+  .home-card.c6 { border-color: var(--amarillo); }
+
+  .home-card-emoji { font-size: 2.8rem; display: block; margin-bottom: 10px; }
+  .home-card-title {
+    font-family: 'Fredoka One', cursive;
+    font-size: 1.1rem;
+    line-height: 1.2;
+  }
+
+  .home-card.c1 .home-card-title { color: var(--naranja); }
+  .home-card.c2 .home-card-title { color: var(--morado); }
+  .home-card.c3 .home-card-title { color: var(--azul); }
+  .home-card.c4 .home-card-title { color: var(--verde); }
+  .home-card.c5 .home-card-title { color: var(--rosa); }
+  .home-card.c6 .home-card-title { color: var(--amarillo); }
+
+  /* ── TRUCOS RÁPIDOS ── */
+  .trick-box {
+    background: rgba(255,158,188,.1);
+    border: 2px solid var(--rosa);
+    border-radius: 14px;
+    padding: 14px 18px;
+    margin: 16px 0;
+    font-size: .95rem;
+  }
+
+  .trick-box::before {
+    content: '🪄 TRUCO RÁPIDO: ';
+    font-weight: 800;
+    color: var(--rosa);
+  }
+
+  /* ── VISUAL FRACCION ── */
+  .fraction {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    font-family: 'Fredoka One', cursive;
+    font-size: 1.4rem;
+    gap: 2px;
+    margin: 0 8px;
+    vertical-align: middle;
+  }
+
+  .fraction .num { color: var(--amarillo); }
+  .fraction .line { width: 100%; height: 3px; background: var(--texto); border-radius: 2px; }
+  .fraction .den { color: var(--azul); }
+
+  /* ── FIG GEOMETRIA ── */
+  .geo-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 14px;
+    margin: 18px 0;
+  }
+
+  .geo-item {
+    background: rgba(255,255,255,.05);
+    border: 2px solid rgba(255,255,255,.1);
+    border-radius: 14px;
+    padding: 16px 10px;
+    text-align: center;
+    transition: all .2s;
+  }
+
+  .geo-item:hover {
+    border-color: var(--morado);
+    background: rgba(168,85,247,.1);
+  }
+
+  .geo-item svg { width: 60px; height: 60px; margin-bottom: 8px; }
+  .geo-name { font-family: 'Fredoka One', cursive; font-size: .9rem; color: var(--morado); }
+  .geo-formula { font-size: .8rem; color: rgba(255,255,255,.6); margin-top: 4px; }
+
+  /* ── BARRA PORCENTAJE VISUAL ── */
+  .pct-bar-wrap {
+    background: rgba(255,255,255,.1);
+    border-radius: 50px;
+    height: 28px;
+    overflow: hidden;
+    margin: 8px 0;
+    position: relative;
+  }
+
+  .pct-bar-fill {
+    height: 100%;
+    border-radius: 50px;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    padding-right: 10px;
+    font-family: 'Fredoka One', cursive;
+    font-size: .9rem;
+    color: white;
+    transition: width 1s ease;
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 600px) {
+    .card-title { font-size: 1.3rem; }
+    .formula-visual { font-size: 1.15rem; }
+    h1 { font-size: 2rem; }
+  }
+
+  /* ── SCROLLBAR ── */
+  ::-webkit-scrollbar { width: 6px; height: 6px; }
+  ::-webkit-scrollbar-track { background: var(--fondo); }
+  ::-webkit-scrollbar-thumb { background: var(--azul); border-radius: 10px; }
+
+  p { line-height: 1.7; margin-bottom: 10px; }
+
+  .highlight { color: var(--amarillo); font-weight: 800; }
+  .tag {
+    display: inline-block;
+    background: rgba(78,205,196,.2);
+    color: var(--azul);
+    border-radius: 50px;
+    padding: 2px 12px;
+    font-size: .8rem;
+    font-weight: 800;
+    margin-bottom: 8px;
+  }
+
+  .section-intro {
+    color: rgba(255,255,255,.7);
+    font-size: 1rem;
+    margin-bottom: 28px;
+    text-align: center;
+  }
+
+  .h2-section {
+    font-family: 'Fredoka One', cursive;
+    font-size: 1.8rem;
+    margin-bottom: 6px;
+    text-align: center;
+  }
+
+  .confetti-btn {
+    background: linear-gradient(135deg, var(--naranja), var(--rosa));
+    border: none;
+    border-radius: 50px;
+    color: white;
+    font-family: 'Fredoka One', cursive;
+    font-size: 1.1rem;
+    padding: 12px 28px;
+    cursor: pointer;
+    margin: 20px auto;
+    display: block;
+    transition: transform .2s;
+    box-shadow: 0 4px 20px rgba(255,107,53,.4);
+  }
+
+  .confetti-btn:hover { transform: scale(1.05); }
+</style>
+</head>
+<body>
+
+<header>
+  <span class="header-emoji">🚀</span>
+  <h1>¡Matemáticas 6° Grado!</h1>
+  <p class="subtitle">Prueba Estandarizada · MEP Costa Rica</p>
+  <div class="progress-bar-wrap">
+    <div class="progress-bar" id="progressBar"></div>
+  </div>
+  <p class="progress-text" id="progressText">0 / 18 preguntas respondidas</p>
+</header>
+
+<nav>
+  <button class="active" onclick="showSection('home')">🏠 Inicio</button>
+  <button onclick="showSection('numeros')">🔢 Números</button>
+  <button onclick="showSection('fracciones')">🍕 Fracciones</button>
+  <button onclick="showSection('porcentajes')">💯 Porcentajes</button>
+  <button onclick="showSection('geometria')">📐 Geometría</button>
+  <button onclick="showSection('estadistica')">📊 Estadística</button>
+  <button onclick="showSection('practica')">🎯 Práctica</button>
+</nav>
+
+<!-- ═══════════════ INICIO ═══════════════ -->
+<div class="section active" id="home">
+  <h2 class="h2-section" style="color:var(--amarillo)">¡Hola, Súper Matemático! 🌟</h2>
+  <p class="section-intro">Aquí encontrarás <strong>todo lo que necesitas</strong> para la prueba estandarizada. ¡Un tema a la vez!</p>
+
+  <div class="badge-row" id="badgeRow">
+    <div class="badge" id="badge-numeros">🔢 Números</div>
+    <div class="badge" id="badge-fracciones">🍕 Fracciones</div>
+    <div class="badge" id="badge-porcentajes">💯 Porcentajes</div>
+    <div class="badge" id="badge-geometria">📐 Geometría</div>
+    <div class="badge" id="badge-estadistica">📊 Estadística</div>
+  </div>
+
+  <div class="score-display">⭐ Puntos: <span id="totalScore">0</span> / 180</div>
+
+  <div class="home-grid">
+    <div class="home-card c1" onclick="showSection('numeros')">
+      <span class="home-card-emoji">🔢</span>
+      <div class="home-card-title">Números y Operaciones</div>
+    </div>
+    <div class="home-card c2" onclick="showSection('fracciones')">
+      <span class="home-card-emoji">🍕</span>
+      <div class="home-card-title">Fracciones y Decimales</div>
+    </div>
+    <div class="home-card c3" onclick="showSection('porcentajes')">
+      <span class="home-card-emoji">💯</span>
+      <div class="home-card-title">Porcentajes y Razones</div>
+    </div>
+    <div class="home-card c4" onclick="showSection('geometria')">
+      <span class="home-card-emoji">📐</span>
+      <div class="home-card-title">Geometría y Medidas</div>
+    </div>
+    <div class="home-card c5" onclick="showSection('estadistica')">
+      <span class="home-card-emoji">📊</span>
+      <div class="home-card-title">Estadística y Probabilidad</div>
+    </div>
+    <div class="home-card c6" onclick="showSection('practica')">
+      <span class="home-card-emoji">🎯</span>
+      <div class="home-card-title">¡Practica y Gana Puntos!</div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════ NÚMEROS ═══════════════ -->
+<div class="section" id="numeros">
+  <h2 class="h2-section" style="color:var(--naranja)">🔢 Números y Operaciones</h2>
+  <p class="section-intro">El MEP te pregunta sobre <strong>grandes números, potencias, MCD y MCM</strong>. ¡Vamos a dominarlos!</p>
+
+  <!-- VALOR POSICIONAL -->
+  <div class="topic-card naranja">
+    <div class="card-header">
+      <span class="card-emoji">🏠</span>
+      <div>
+        <span class="tag">TEMA 1</span>
+        <div class="card-title naranja">Valor Posicional</div>
+      </div>
+    </div>
+    <p>Cada dígito de un número ocupa una <span class="highlight">casa</span> diferente. Su valor depende de en qué casa vive.</p>
+
+    <table>
+      <tr><th>Millones</th><th>Cien miles</th><th>Diez miles</th><th>Miles</th><th>Centenas</th><th>Decenas</th><th>Unidades</th></tr>
+      <tr><td style="color:var(--naranja);font-weight:800">5</td><td>4</td><td>3</td><td>2</td><td>8</td><td>7</td><td>6</td></tr>
+    </table>
+
+    <div class="example-box">
+      <strong>Ejemplo:</strong> El número 5,432,876<br>
+      El <strong>5</strong> vale → 5,000,000 (cinco millones)<br>
+      El <strong>4</strong> vale → 400,000 (cuatrocientos mil)<br>
+      El <strong>8</strong> vale → 800 (ochocientos)
+    </div>
+
+    <div class="remember-box">El valor de un dígito cambia según su posición. ¡El 5 no siempre vale 5!</div>
+  </div>
+
+  <!-- POTENCIAS -->
+  <div class="topic-card amarillo">
+    <div class="card-header">
+      <span class="card-emoji">⚡</span>
+      <div>
+        <span class="tag">TEMA 2</span>
+        <div class="card-title amarillo">Potencias y Cuadrados</div>
+      </div>
+    </div>
+    <p>Una potencia es una <span class="highlight">multiplicación repetida</span> del mismo número.</p>
+
+    <div class="formula-visual">
+      base<sup>exponente</sup> = base × base × base... (tantas veces como dice el exponente)
+    </div>
+
+    <div class="example-box">
+      <strong>Ejemplo:</strong> 3² = 3 × 3 = <strong>9</strong><br>
+      <strong>Ejemplo:</strong> 2⁴ = 2 × 2 × 2 × 2 = <strong>16</strong><br>
+      <strong>Ejemplo:</strong> 5³ = 5 × 5 × 5 = <strong>125</strong>
+    </div>
+
+    <div class="trick-box">Para el cuadrado perfecto más famoso: 1²=1, 2²=4, 3²=9, 4²=16, 5²=25, 6²=36, 7²=49, 8²=64, 9²=81, 10²=100. ¡Memorízalos cantando!</div>
+  </div>
+
+  <!-- MCD y MCM -->
+  <div class="topic-card morado">
+    <div class="card-header">
+      <span class="card-emoji">🧩</span>
+      <div>
+        <span class="tag">TEMA 3</span>
+        <div class="card-title morado">MCD y MCM</div>
+      </div>
+    </div>
+
+    <p><strong style="color:var(--amarillo)">MCD</strong> = Máximo Común Divisor → el número más <em>grande</em> que divide a ambos exactamente.<br>
+    <strong style="color:var(--azul)">MCM</strong> = Mínimo Común Múltiplo → el número más <em>pequeño</em> que ambos dividen exactamente.</p>
+
+    <div class="example-box">
+      <strong>MCD de 12 y 18:</strong><br>
+      Divisores de 12: 1, 2, 3, <strong>6</strong>, 12<br>
+      Divisores de 18: 1, 2, 3, <strong>6</strong>, 9, 18<br>
+      El MCD es <strong style="color:var(--verde)">6</strong> ✅
+    </div>
+
+    <div class="example-box">
+      <strong>MCM de 4 y 6:</strong><br>
+      Múltiplos de 4: 4, 8, <strong>12</strong>, 16...<br>
+      Múltiplos de 6: 6, <strong>12</strong>, 18...<br>
+      El MCM es <strong style="color:var(--verde)">12</strong> ✅
+    </div>
+
+    <div class="trick-box">MCD → busca los divisores y quédate con el MAYOR. MCM → busca los múltiplos y quédate con el MENOR.</div>
+  </div>
+
+  <!-- ORDEN DE OPERACIONES -->
+  <div class="topic-card verde">
+    <div class="card-header">
+      <span class="card-emoji">📋</span>
+      <div>
+        <span class="tag">TEMA 4</span>
+        <div class="card-title verde">Orden de Operaciones</div>
+      </div>
+    </div>
+    <p>Cuando hay varias operaciones juntas, hay que resolverlas en el <span class="highlight">orden correcto</span>. Recuerda con esta frase:</p>
+
+    <div class="formula-visual" style="font-size:1.2rem">
+      🪣 P — E — MD — AS<br>
+      <span style="font-size:.85rem;font-family:'Nunito',sans-serif;font-weight:700">Paréntesis → Exponentes → Multiplicación/División → Adición/Sustracción</span>
+    </div>
+
+    <div class="example-box">
+      <strong>Ejemplo:</strong> 3 + 2 × (5 - 1)²<br>
+      Paso 1: Paréntesis → (5-1) = 4<br>
+      Paso 2: Exponente → 4² = 16<br>
+      Paso 3: Multiplicación → 2 × 16 = 32<br>
+      Paso 4: Suma → 3 + 32 = <strong style="color:var(--verde)">35</strong> ✅
+    </div>
+  </div>
+
+  <button class="confetti-btn" onclick="showSection('fracciones')">¡Siguiente: Fracciones! 🍕 →</button>
+</div>
+
+<!-- ═══════════════ FRACCIONES ═══════════════ -->
+<div class="section" id="fracciones">
+  <h2 class="h2-section" style="color:var(--morado)">🍕 Fracciones y Decimales</h2>
+  <p class="section-intro">Imagina una pizza. Si la divides en partes iguales, <strong>cada pedazo es una fracción</strong>.</p>
+
+  <div class="topic-card morado">
+    <div class="card-header">
+      <span class="card-emoji">🍕</span>
+      <div>
+        <span class="tag">TEMA 1</span>
+        <div class="card-title morado">¿Qué es una fracción?</div>
+      </div>
+    </div>
+
+    <div style="text-align:center;padding:20px">
+      <div class="fraction">
+        <span class="num">numerador</span>
+        <span class="line"></span>
+        <span class="den">denominador</span>
+      </div>
+      <p style="margin-top:14px;font-size:.9rem;color:rgba(255,255,255,.6)">↑ Partes que tenemos &nbsp;&nbsp;&nbsp; ↓ Total de partes iguales</p>
+    </div>
+
+    <div class="example-box">
+      <strong>Fracción propia:</strong> numerador &lt; denominador → <span class="fraction" style="font-size:1rem"><span class="num">3</span><span class="line"></span><span class="den">4</span></span> (menos de 1 entero)<br><br>
+      <strong>Fracción impropia:</strong> numerador ≥ denominador → <span class="fraction" style="font-size:1rem"><span class="num">7</span><span class="line"></span><span class="den">4</span></span> (más de 1 entero)<br><br>
+      <strong>Número mixto:</strong> entero + fracción → 1<span class="fraction" style="font-size:1rem"><span class="num">3</span><span class="line"></span><span class="den">4</span></span>
+    </div>
+  </div>
+
+  <!-- FRACCIONES EQUIVALENTES -->
+  <div class="topic-card azul">
+    <div class="card-header">
+      <span class="card-emoji">⚖️</span>
+      <div>
+        <span class="tag">TEMA 2</span>
+        <div class="card-title azul">Fracciones Equivalentes</div>
+      </div>
+    </div>
+    <p>Son fracciones <span class="highlight">diferentes</span> que representan la <span class="highlight">misma cantidad</span>. Para encontrarlas, multiplica o divide numerador y denominador por el mismo número.</p>
+
+    <div class="formula-visual">
+      1/2 = 2/4 = 3/6 = 4/8 = 50/100
+    </div>
+
+    <ol class="steps">
+      <li>Elige un número para multiplicar (o dividir)</li>
+      <li>Multiplica el numerador por ese número</li>
+      <li>Multiplica el denominador por ESE MISMO número</li>
+    </ol>
+
+    <div class="trick-box">Para simplificar: divide arriba y abajo por el MCD. Ejemplo: 6/8 ÷ 2/2 = 3/4</div>
+  </div>
+
+  <!-- SUMA Y RESTA -->
+  <div class="topic-card naranja">
+    <div class="card-header">
+      <span class="card-emoji">➕➖</span>
+      <div>
+        <span class="tag">TEMA 3</span>
+        <div class="card-title naranja">Sumar y Restar Fracciones</div>
+      </div>
+    </div>
+
+    <p><strong>Mismo denominador:</strong> solo suma o resta los numeradores.</p>
+    <div class="example-box">
+      2/5 + 1/5 = <strong>3/5</strong> ✅ (fácil, el denominador no cambia)
+    </div>
+
+    <p><strong>Diferente denominador:</strong> primero hay que igualar los denominadores usando el MCM.</p>
+    <ol class="steps">
+      <li>Encuentra el MCM de los denominadores</li>
+      <li>Convierte cada fracción a ese denominador</li>
+      <li>Suma o resta los nuevos numeradores</li>
+      <li>Simplifica si se puede</li>
+    </ol>
+
+    <div class="example-box">
+      <strong>1/3 + 1/4 = ?</strong><br>
+      MCM de 3 y 4 = 12<br>
+      1/3 = 4/12 &nbsp;&nbsp; 1/4 = 3/12<br>
+      4/12 + 3/12 = <strong style="color:var(--verde)">7/12</strong> ✅
+    </div>
+  </div>
+
+  <!-- MULTIPLICAR Y DIVIDIR -->
+  <div class="topic-card verde">
+    <div class="card-header">
+      <span class="card-emoji">✖️➗</span>
+      <div>
+        <span class="tag">TEMA 4</span>
+        <div class="card-title verde">Multiplicar y Dividir Fracciones</div>
+      </div>
+    </div>
+
+    <div class="formula-visual">
+      ✖️ Multiplicar: numerador × numerador / denominador × denominador<br><br>
+      ➗ Dividir: multiplica en CRUZ (invierte la segunda fracción)
+    </div>
+
+    <div class="example-box">
+      <strong>Multiplicar:</strong> 2/3 × 3/4 = (2×3)/(3×4) = 6/12 = <strong>1/2</strong> ✅<br><br>
+      <strong>Dividir:</strong> 2/3 ÷ 4/5 = 2/3 × 5/4 = 10/12 = <strong>5/6</strong> ✅
+    </div>
+
+    <div class="trick-box">Para dividir fracciones: ¡"voltea" la segunda fracción y multiplica! Es el único truco que necesitas.</div>
+  </div>
+
+  <!-- DECIMALES -->
+  <div class="topic-card amarillo">
+    <div class="card-header">
+      <span class="card-emoji">🔟</span>
+      <div>
+        <span class="tag">TEMA 5</span>
+        <div class="card-title amarillo">Fracciones ↔ Decimales</div>
+      </div>
+    </div>
+
+    <p>Para pasar fracción a decimal: <span class="highlight">divide numerador ÷ denominador</span>.</p>
+
+    <table>
+      <tr><th>Fracción</th><th>÷</th><th>Decimal</th></tr>
+      <tr><td>1/2</td><td>1 ÷ 2</td><td style="color:var(--verde);font-weight:800">0.5</td></tr>
+      <tr><td>1/4</td><td>1 ÷ 4</td><td style="color:var(--verde);font-weight:800">0.25</td></tr>
+      <tr><td>3/4</td><td>3 ÷ 4</td><td style="color:var(--verde);font-weight:800">0.75</td></tr>
+      <tr><td>1/5</td><td>1 ÷ 5</td><td style="color:var(--verde);font-weight:800">0.2</td></tr>
+      <tr><td>2/5</td><td>2 ÷ 5</td><td style="color:var(--verde);font-weight:800">0.4</td></tr>
+    </table>
+  </div>
+
+  <button class="confetti-btn" onclick="showSection('porcentajes')">¡Siguiente: Porcentajes! 💯 →</button>
+</div>
+
+<!-- ═══════════════ PORCENTAJES ═══════════════ -->
+<div class="section" id="porcentajes">
+  <h2 class="h2-section" style="color:var(--azul)">💯 Porcentajes y Razones</h2>
+  <p class="section-intro">El porcentaje es una <strong>fracción de 100</strong>. Se usa en descuentos, notas, estadísticas... ¡en todo!</p>
+
+  <div class="topic-card azul">
+    <div class="card-header">
+      <span class="card-emoji">💯</span>
+      <div>
+        <span class="tag">TEMA 1</span>
+        <div class="card-title azul">¿Qué es un porcentaje?</div>
+      </div>
+    </div>
+
+    <p><strong>Porcentaje</strong> significa "de cada 100". El símbolo es <span class="highlight">%</span>.</p>
+
+    <div style="margin:16px 0">
+      <p style="margin-bottom:6px;font-weight:700">25% de 100 alumnos:</p>
+      <div class="pct-bar-wrap">
+        <div class="pct-bar-fill" style="width:25%;background:linear-gradient(90deg,var(--azul),var(--morado))">25%</div>
+      </div>
+      <p style="margin:8px 0 6px;font-weight:700">60% de 100 alumnos:</p>
+      <div class="pct-bar-wrap">
+        <div class="pct-bar-fill" style="width:60%;background:linear-gradient(90deg,var(--naranja),var(--rosa))">60%</div>
+      </div>
+    </div>
+
+    <div class="formula-visual">
+      % / 100 = fracción &nbsp;&nbsp; → &nbsp;&nbsp; 25% = 25/100 = 1/4
+    </div>
+  </div>
+
+  <!-- CALCULAR PORCENTAJE -->
+  <div class="topic-card naranja">
+    <div class="card-header">
+      <span class="card-emoji">🧮</span>
+      <div>
+        <span class="tag">TEMA 2</span>
+        <div class="card-title naranja">Calcular el % de un número</div>
+      </div>
+    </div>
+
+    <div class="formula-visual">
+      % de un número = (porcentaje ÷ 100) × número total
+    </div>
+
+    <ol class="steps">
+      <li>Escribe el porcentaje como fracción sobre 100</li>
+      <li>Multiplica esa fracción por el número total</li>
+      <li>¡Listo! Ese es el resultado</li>
+    </ol>
+
+    <div class="example-box">
+      <strong>¿Cuánto es el 30% de 80?</strong><br>
+      30/100 × 80 = 0.30 × 80 = <strong style="color:var(--verde)">24</strong> ✅<br><br>
+      <strong>¿Cuánto es el 15% de 200?</strong><br>
+      15/100 × 200 = 0.15 × 200 = <strong style="color:var(--verde)">30</strong> ✅
+    </div>
+
+    <div class="trick-box">Para calcular el 10%, solo mueve un punto decimal a la izquierda: 10% de 350 = 35. Para 20%, duplícalo: 70. ¡Súper rápido!</div>
+  </div>
+
+  <!-- RAZONES Y PROPORCIONES -->
+  <div class="topic-card morado">
+    <div class="card-header">
+      <span class="card-emoji">⚖️</span>
+      <div>
+        <span class="tag">TEMA 3</span>
+        <div class="card-title morado">Razones y Proporciones</div>
+      </div>
+    </div>
+
+    <p>Una <span class="highlight">razón</span> compara dos cantidades. Una <span class="highlight">proporción</span> dice que dos razones son iguales.</p>
+
+    <div class="formula-visual">
+      Si a/b = c/d, entonces a × d = b × c (multiplicación cruzada)
+    </div>
+
+    <div class="example-box">
+      <strong>Ejemplo:</strong> Si 3 lápices cuestan ₡600, ¿cuánto cuestan 7 lápices?<br>
+      3/600 = 7/x<br>
+      3 × x = 600 × 7<br>
+      3x = 4200<br>
+      x = <strong style="color:var(--verde)">₡1400</strong> ✅
+    </div>
+
+    <div class="remember-box">En proporciones siempre multiplica "en cruz" para encontrar el valor desconocido.</div>
+  </div>
+
+  <button class="confetti-btn" onclick="showSection('geometria')">¡Siguiente: Geometría! 📐 →</button>
+</div>
+
+<!-- ═══════════════ GEOMETRÍA ═══════════════ -->
+<div class="section" id="geometria">
+  <h2 class="h2-section" style="color:var(--morado)">📐 Geometría y Medidas</h2>
+  <p class="section-intro">Figuras, perímetros, áreas y volúmenes. ¡Los formularios son tus mejores amigos!</p>
+
+  <!-- FIGURAS -->
+  <div class="topic-card morado">
+    <div class="card-header">
+      <span class="card-emoji">🔷</span>
+      <div>
+        <span class="tag">TEMA 1</span>
+        <div class="card-title morado">Figuras y sus Fórmulas</div>
+      </div>
+    </div>
+
+    <div class="geo-grid">
+      <div class="geo-item">
+        <svg viewBox="0 0 60 60"><rect x="8" y="10" width="44" height="40" fill="none" stroke="#A855F7" stroke-width="3" rx="2"/></svg>
+        <div class="geo-name">Rectángulo</div>
+        <div class="geo-formula">A = b × h<br>P = 2(b+h)</div>
+      </div>
+      <div class="geo-item">
+        <svg viewBox="0 0 60 60"><rect x="10" y="10" width="40" height="40" fill="none" stroke="#A855F7" stroke-width="3" rx="2"/></svg>
+        <div class="geo-name">Cuadrado</div>
+        <div class="geo-formula">A = l²<br>P = 4l</div>
+      </div>
+      <div class="geo-item">
+        <svg viewBox="0 0 60 60"><polygon points="30,5 55,55 5,55" fill="none" stroke="#A855F7" stroke-width="3"/></svg>
+        <div class="geo-name">Triángulo</div>
+        <div class="geo-formula">A = (b × h)/2</div>
+      </div>
+      <div class="geo-item">
+        <svg viewBox="0 0 60 60"><circle cx="30" cy="30" r="24" fill="none" stroke="#A855F7" stroke-width="3"/></svg>
+        <div class="geo-name">Círculo</div>
+        <div class="geo-formula">A = π·r²<br>C = 2πr</div>
+      </div>
+      <div class="geo-item">
+        <svg viewBox="0 0 60 60"><polygon points="30,5 58,20 48,52 12,52 2,20" fill="none" stroke="#A855F7" stroke-width="3"/></svg>
+        <div class="geo-name">Pentágono</div>
+        <div class="geo-formula">5 lados iguales</div>
+      </div>
+      <div class="geo-item">
+        <svg viewBox="0 0 60 60"><polygon points="10,28 20,8 40,8 50,28 40,52 20,52" fill="none" stroke="#A855F7" stroke-width="3"/></svg>
+        <div class="geo-name">Hexágono</div>
+        <div class="geo-formula">6 lados iguales</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ÁREA -->
+  <div class="topic-card verde">
+    <div class="card-header">
+      <span class="card-emoji">🟩</span>
+      <div>
+        <span class="tag">TEMA 2</span>
+        <div class="card-title verde">¿Qué es el Área?</div>
+      </div>
+    </div>
+
+    <p>El área mide cuánto espacio hay <span class="highlight">adentro</span> de una figura. Se mide en unidades cuadradas (cm², m²).</p>
+
+    <div class="example-box">
+      <strong>Área de un rectángulo:</strong> base × altura<br>
+      Un salón de 8m de base y 5m de altura:<br>
+      A = 8 × 5 = <strong style="color:var(--verde)">40 m²</strong> ✅<br><br>
+      <strong>Área de un triángulo:</strong> (base × altura) ÷ 2<br>
+      Un triángulo de 6cm de base y 4cm de altura:<br>
+      A = (6 × 4) ÷ 2 = 24 ÷ 2 = <strong style="color:var(--verde)">12 cm²</strong> ✅
+    </div>
+
+    <div class="trick-box">Área de triángulo = MITAD del rectángulo con la misma base y altura. ¡Siempre divide entre 2!</div>
+  </div>
+
+  <!-- PERÍMETRO -->
+  <div class="topic-card azul">
+    <div class="card-header">
+      <span class="card-emoji">🔁</span>
+      <div>
+        <span class="tag">TEMA 3</span>
+        <div class="card-title azul">Perímetro</div>
+      </div>
+    </div>
+
+    <p>El perímetro es la medida del <span class="highlight">borde exterior</span> de una figura. Es como rodear la figura con una cuerda.</p>
+
+    <div class="example-box">
+      <strong>Perímetro de un cuadrado</strong> de lado 7cm:<br>
+      P = 4 × 7 = <strong style="color:var(--verde)">28 cm</strong> ✅<br><br>
+      <strong>Perímetro de un rectángulo</strong> de 10cm × 4cm:<br>
+      P = 2 × (10 + 4) = 2 × 14 = <strong style="color:var(--verde)">28 cm</strong> ✅
+    </div>
+
+    <div class="remember-box">Perímetro = suma de TODOS los lados. Área = lo que cabe ADENTRO. ¡No los confundas!</div>
+  </div>
+
+  <!-- VOLUMEN -->
+  <div class="topic-card rosa">
+    <div class="card-header">
+      <span class="card-emoji">📦</span>
+      <div>
+        <span class="tag">TEMA 4</span>
+        <div class="card-title rosa">Volumen</div>
+      </div>
+    </div>
+
+    <p>El volumen mide cuánto cabe <span class="highlight">adentro</span> de un objeto 3D. Se mide en unidades cúbicas (cm³, m³).</p>
+
+    <div class="formula-visual">
+      Volumen del cubo/prisma = largo × ancho × alto
+    </div>
+
+    <div class="example-box">
+      <strong>Volumen de una caja</strong> de 5cm × 3cm × 4cm:<br>
+      V = 5 × 3 × 4 = <strong style="color:var(--verde)">60 cm³</strong> ✅
+    </div>
+  </div>
+
+  <!-- ÁNGULOS -->
+  <div class="topic-card amarillo">
+    <div class="card-header">
+      <span class="card-emoji">📏</span>
+      <div>
+        <span class="tag">TEMA 5</span>
+        <div class="card-title amarillo">Ángulos</div>
+      </div>
+    </div>
+
+    <table>
+      <tr><th>Tipo</th><th>Medida</th><th>Ejemplo visual</th></tr>
+      <tr><td style="color:var(--verde);font-weight:700">Agudo</td><td>Menos de 90°</td><td>🔪 punta de cuchillo</td></tr>
+      <tr><td style="color:var(--azul);font-weight:700">Recto</td><td>Exactamente 90°</td><td>📐 esquina de hoja</td></tr>
+      <tr><td style="color:var(--naranja);font-weight:700">Obtuso</td><td>Entre 90° y 180°</td><td>🪃 boomerang</td></tr>
+      <tr><td style="color:var(--rosa);font-weight:700">Llano</td><td>Exactamente 180°</td><td>➖ línea recta</td></tr>
+    </table>
+
+    <div class="remember-box">La suma de ángulos de un triángulo SIEMPRE es 180°. La de un cuadrilátero es 360°.</div>
+  </div>
+
+  <button class="confetti-btn" onclick="showSection('estadistica')">¡Siguiente: Estadística! 📊 →</button>
+</div>
+
+<!-- ═══════════════ ESTADÍSTICA ═══════════════ -->
+<div class="section" id="estadistica">
+  <h2 class="h2-section" style="color:var(--verde)">📊 Estadística y Probabilidad</h2>
+  <p class="section-intro">La estadística organiza información. La probabilidad predice qué puede pasar. ¡Muy útil en la vida real!</p>
+
+  <!-- MEDIDAS DE TENDENCIA -->
+  <div class="topic-card verde">
+    <div class="card-header">
+      <span class="card-emoji">📊</span>
+      <div>
+        <span class="tag">TEMA 1</span>
+        <div class="card-title verde">Media, Moda y Mediana</div>
+      </div>
+    </div>
+
+    <p>Estas tres medidas nos ayudan a entender un conjunto de datos:</p>
+
+    <div class="example-box">
+      <strong>Datos:</strong> 5, 8, 3, 8, 7, 6, 8, 4
+    </div>
+
+    <ol class="steps">
+      <li><strong style="color:var(--amarillo)">Media (promedio):</strong> Suma todos los datos y divide entre la cantidad. <br>
+      (5+8+3+8+7+6+8+4) ÷ 8 = 49 ÷ 8 = <strong>6.125</strong></li>
+      <li><strong style="color:var(--rosa)">Moda:</strong> El que MÁS se repite. <br>
+      El 8 aparece 3 veces → Moda = <strong>8</strong></li>
+      <li><strong style="color:var(--azul)">Mediana:</strong> Ordena los datos y busca el del medio. <br>
+      Ordenados: 3, 4, 5, <strong>6, 7</strong>, 8, 8, 8 → Mediana = (6+7)/2 = <strong>6.5</strong></li>
+    </ol>
+
+    <div class="trick-box">Media = "promedio normal". Moda = la "moda" más popular. Mediana = el del MEDIO cuando los ordenas.</div>
+  </div>
+
+  <!-- GRÁFICAS -->
+  <div class="topic-card azul">
+    <div class="card-header">
+      <span class="card-emoji">📈</span>
+      <div>
+        <span class="tag">TEMA 2</span>
+        <div class="card-title azul">Gráficas y Tablas</div>
+      </div>
+    </div>
+
+    <p>La prueba te muestra gráficas y hace preguntas sobre ellas. Siempre debes:</p>
+
+    <ol class="steps">
+      <li>Leer el <strong>título</strong> de la gráfica para entender qué muestra</li>
+      <li>Revisar los <strong>ejes o etiquetas</strong> (¿qué mide cada parte?)</li>
+      <li>Buscar el dato que te pide la pregunta</li>
+      <li>Hacer el cálculo si es necesario (suma, resta, porcentaje)</li>
+    </ol>
+
+    <div class="remember-box">Siempre lee los ejes y la leyenda antes de contestar. ¡Las unidades importan!</div>
+  </div>
+
+  <!-- PROBABILIDAD -->
+  <div class="topic-card rosa">
+    <div class="card-header">
+      <span class="card-emoji">🎲</span>
+      <div>
+        <span class="tag">TEMA 3</span>
+        <div class="card-title rosa">Probabilidad</div>
+      </div>
+    </div>
+
+    <p>La probabilidad dice <span class="highlight">qué tan probable</span> es que algo pase. Va de 0 (imposible) a 1 (seguro).</p>
+
+    <div class="formula-visual">
+      Probabilidad = Casos favorables / Total de casos posibles
+    </div>
+
+    <div class="example-box">
+      <strong>Ejemplo:</strong> Tienes una bolsa con 3 bolas rojas, 2 azules y 1 verde (6 en total).<br>
+      ¿Probabilidad de sacar una roja?<br>
+      P(roja) = 3/6 = <strong style="color:var(--verde)">1/2 = 50%</strong> ✅<br><br>
+      ¿Probabilidad de sacar una verde?<br>
+      P(verde) = 1/6 ≈ <strong style="color:var(--verde)">16.7%</strong> ✅
+    </div>
+
+    <div class="remember-box">Si la probabilidad es 0, es IMPOSIBLE. Si es 1, es SEGURO. Si es 1/2, hay 50/50.</div>
+  </div>
+
+  <button class="confetti-btn" onclick="showSection('practica')">¡A practicar! 🎯 →</button>
+</div>
+
+<!-- ═══════════════ PRÁCTICA ═══════════════ -->
+<div class="section" id="practica">
+  <h2 class="h2-section" style="color:var(--amarillo)">🎯 ¡Práctica con Preguntas!</h2>
+  <p class="section-intro">Estas preguntas son <strong>del estilo de la prueba estandarizada</strong> del MEP. ¡Tú puedes!</p>
+  <div class="score-display">⭐ Puntos de Práctica: <span id="practiceScore">0</span></div>
+
+  <!-- P1 -->
+  <div class="practice-card" id="q1">
+    <div class="practice-num">📌 Pregunta 1 — Números</div>
+    <div class="practice-q">En el número 4,356,209 — ¿cuál es el valor del dígito 3?</div>
+    <div class="options">
+      <button class="option-btn" onclick="checkAnswer(this,'q1',false,'El 3 está en la posición de las centenas de millar, no en miles.')"><span class="opt-letter">A</span> 3,000</button>
+      <button class="option-btn" onclick="checkAnswer(this,'q1',true,'')"><span class="opt-letter">B</span> 300,000</button>
+      <button class="option-btn" onclick="checkAnswer(this,'q1',false,'El 3 está en la posición de las centenas de millar, no en millones.')"><span class="opt-letter">C</span> 3,000,000</button>
+      <button class="option-btn" onclick="checkAnswer(this,'q1',false,'El 3 está en la posición de las centenas de millar.')"><span class="opt-letter">D</span> 30,000</button>
+    </div>
+    <div class="feedback" id="fb-q1"></div>
+  </div>
+
+  <!-- P2 -->
+  <div class="practice-card" id="q2">
+    <div class="practice-num">📌 Pregunta 2 — Potencias</div>
+    <div class="practice-q">¿Cuánto es 4³?</div>
+    <div class="options">
+      <button class="option-btn" onclick="checkAnswer(this,'q2',false,'4³ = 4×4×4, no 4×3.')"><span class="opt-letter">A</span> 12</button>
+      <button class="option-btn" onclick="checkAnswer(this,'q2',false,'4² = 16, pero este es 4³.')"><span class="opt-letter">B</span> 16</button>
+      <button class="option-btn" onclick="checkAnswer(this,'q2',true,'')"><span class="opt-letter">C</span> 64</button>
+      <button class="option-btn" onclick="checkAnswer(this,'q2',false,'4³ = 4×4×4 = 64, no 81.')"><span class="opt-letter">D</span> 81</button>
+    </div>
+    <div class="feedback" id="fb-q2"></div>
+  </div>
+
+  <!-- P3 -->
+  <div class="practice-card" id="q3">
+    <div class="practice-num">📌 Pregunta 3 — Fracciones</div>
+    <div class="practice-q">¿Cuál de estas fracciones es equivalente a 3/4?</div>
+    <div class="options">
+      <button class="option-btn" onclick="checkAnswer(this,'q3',false,'6/10 simplificada = 3/5, no 3/4.')"><span class="opt-letter">A</span> 6/10</button>
+      <button class="option-btn" onclick="checkAnswer(this,'q3',true,'')"><span class="opt-letter">B</span> 9/12</button>
+      <button class="option-btn" onclick="checkAnswer(this,'q3',false,'4/6 simplificada = 2/3, no 3/4.')"><span class="opt-letter">C</span> 4/6</button>
+      <button class="option-btn" onclick="checkAnswer(this,'q3',false,'5/8 no es equivalente a 3/4.')"><span class="opt-letter">D</span> 5/8</button>
+    </div>
+    <div class="feedback" id="fb-q3"></div>
+  </div>
+
+  <!-- P4 -->
+  <div class="practice-card" id="q4">
+    <div class="practice-num">📌 Pregunta 4 — Suma de Fracciones</div>
+    <div class="practice-q">¿Cuánto es 1/3 + 1/6?</div>
+    <div class="options">
+      <button class="option-btn" onclick="checkAnswer(this,'q4',false,'No se pueden sumar denominadores diferentes directamente.')"><span class="opt-letter">A</span> 2/9</button>
+      <button class="option-btn" onclick="checkAnswer(this,'q4',true,'')"><span class="opt-letter">B</span> 1/2</button>
+      <button class="option-btn" onclick="checkAnswer(this,'q4',false,'2/3 sería si sumaras 1/3+1/3.')"><span class="opt-letter">C</span> 2/3</button>
+      <button class="option-btn" onclick="checkAnswer(this,'q4',false,'2/6 = 1/3, pero la respuesta es 3/6 = 1/2.')"><span class="opt-letter">D</span> 2/6</button>
+    </div>
+    <div class="feedback" id="fb-q4"></div>
+  </div>
+
+  <!-- P5 -->
+  <div class="practice-card" id="q5">
+    <div class="practice-num">📌 Pregunta 5 — Porcentajes</div>
+    <div class="practice-q">Andrea tiene 120 figuritas. Si regaló el 25%, ¿cuántas figuritas regaló?</div>
+    <div class="options">
+      <button class="option-btn" onclick="checkAnswer(this,'q5',false,'25% de 120 no es 25. Debes multiplicar 0.25 × 120.')"><span class="opt-letter">A</span> 25</button>
+      <button class="option-btn" onclick="checkAnswer(this,'q5',true,'')"><span class="opt-letter">B</span> 30</button>
+      <button class="option-btn" onclick="checkAnswer(this,'q5',false,'40 sería el 33% aproximadamente.')"><span class="opt-letter">C</span> 40</button>
+      <button class="option-btn" onclick="checkAnswer(this,'q5',false,'45 no corresponde al 25%.')"><span class="opt-letter">D</span> 45</button>
+    </div>
+    <div class="feedback" id="fb-q5"></div>
+  </div>
+
+  <!-- P6 -->
+  <div class="practice-card" id="q6">
+    <div class="practice-num">📌 Pregunta 6 — Geometría</div>
+    <div class="practice-q">Una piscina rectangular mide 12m de largo y 5m de ancho. ¿Cuál es su área?</div>
+    <div class="options">
+      <button class="option-btn" onclick="checkAnswer(this,'q6',false,'34 es el perímetro (2×(12+5)=34), no el área.')"><span class="opt-letter">A</span> 34 m²</button>
+      <button class="option-btn" onclick="checkAnswer(this,'q6',true,'')"><span class="opt-letter">B</span> 60 m²</button>
+      <button class="option-btn" onclick="checkAnswer(this,'q6',false,'17 no es ni el área ni el perímetro correcto.')"><span class="opt-letter">C</span> 17 m²</button>
+      <button class="option-btn" onclick="checkAnswer(this,'q6',false,'30 sería la mitad del área.')"><span class="opt-letter">D</span> 30 m²</button>
+    </div>
+    <div class="feedback" id="fb-q6"></div>
+  </div>
+
+  <!-- P7 -->
+  <div class="practice-card" id="q7">
+    <div class="practice-num">📌 Pregunta 7 — Estadística</div>
+    <div class="practice-q">Las notas de Carlos en 5 exámenes fueron: 70, 85, 90, 80, 75. ¿Cuál es su promedio (media)?</div>
+    <div class="options">
+      <button class="option-btn" onclick="checkAnswer(this,'q7',false,'80 es la mediana, no la media.')"><span class="opt-letter">A</span> 80</button>
+      <button class="option-btn" onclick="checkAnswer(this,'q7',true,'')"><span class="opt-letter">B</span> 80 (suma 400 ÷ 5)</button>
+      <button class="option-btn" onclick="checkAnswer(this,'q7',false,'82 no es correcto. Suma: 70+85+90+80+75=400, entre 5 = 80.')"><span class="opt-letter">C</span> 82</button>
+      <button class="option-btn" onclick="checkAnswer(this,'q7',false,'85 no es la media.')"><span class="opt-letter">D</span> 85</button>
+    </div>
+    <div class="feedback" id="fb-q7"></div>
+  </div>
+
+  <!-- P8 -->
+  <div class="practice-card" id="q8">
+    <div class="practice-num">📌 Pregunta 8 — Probabilidad</div>
+    <div class="practice-q">En una bolsa hay 4 fichas rojas, 3 azules y 3 amarillas. Si sacas una sin mirar, ¿cuál es la probabilidad de que sea azul?</div>
+    <div class="options">
+      <button class="option-btn" onclick="checkAnswer(this,'q8',false,'4/10 = 2/5 sería la probabilidad de sacar una ROJA.')"><span class="opt-letter">A</span> 4/10</button>
+      <button class="option-btn" onclick="checkAnswer(this,'q8',true,'')"><span class="opt-letter">B</span> 3/10</button>
+      <button class="option-btn" onclick="checkAnswer(this,'q8',false,'1/3 no es la probabilidad correcta. Hay 10 fichas en total.')"><span class="opt-letter">C</span> 1/3</button>
+      <button class="option-btn" onclick="checkAnswer(this,'q8',false,'3/7 no es correcto, hay 10 fichas en total, no 7.')"><span class="opt-letter">D</span> 3/7</button>
+    </div>
+    <div class="feedback" id="fb-q8"></div>
+  </div>
+
+  <!-- P9 -->
+  <div class="practice-card" id="q9">
+    <div class="practice-num">📌 Pregunta 9 — Orden de Operaciones</div>
+    <div class="practice-q">¿Cuánto es: 4 + 3 × 2²?</div>
+    <div class="options">
+      <button class="option-btn" onclick="checkAnswer(this,'q9',false,'No hagas las operaciones de izquierda a derecha sin respetar el orden.')"><span class="opt-letter">A</span> 28</button>
+      <button class="option-btn" onclick="checkAnswer(this,'q9',true,'')"><span class="opt-letter">B</span> 16</button>
+      <button class="option-btn" onclick="checkAnswer(this,'q9',false,'No es 24.')"><span class="opt-letter">C</span> 24</button>
+      <button class="option-btn" onclick="checkAnswer(this,'q9',false,'10 tampoco.')"><span class="opt-letter">D</span> 10</button>
+    </div>
+    <div class="feedback" id="fb-q9"></div>
+  </div>
+
+  <!-- P10 (BONUS) -->
+  <div class="practice-card" id="q10">
+    <div class="practice-num">🌟 Pregunta BONUS — Razones</div>
+    <div class="practice-q">Si 5 cuadernos cuestan ₡2,500 — ¿cuánto costarán 8 cuadernos?</div>
+    <div class="options">
+      <button class="option-btn" onclick="checkAnswer(this,'q10',false,'3,500 no es correcto. Usa proporción: 5/2500 = 8/x.')"><span class="opt-letter">A</span> ₡3,500</button>
+      <button class="option-btn" onclick="checkAnswer(this,'q10',true,'')"><span class="opt-letter">B</span> ₡4,000</button>
+      <button class="option-btn" onclick="checkAnswer(this,'q10',false,'4,500 no es correcto.')"><span class="opt-letter">C</span> ₡4,500</button>
+      <button class="option-btn" onclick="checkAnswer(this,'q10',false,'5,000 sería el precio de 10 cuadernos.')"><span class="opt-letter">D</span> ₡5,000</button>
+    </div>
+    <div class="feedback" id="fb-q10"></div>
+  </div>
+
+</div>
+
+<script>
+  // ── ESTADO ──
+  let answeredQuestions = new Set();
+  let totalCorrect = 0;
+  const totalQuestions = 10;
+  const POINTS_EACH = 10;
+
+  // Temas para insignias
+  const topicQuestions = {
+    numeros: ['q1','q2'],
+    fracciones: ['q3','q4'],
+    porcentajes: ['q5','q10'],
+    geometria: ['q6'],
+    estadistica: ['q7','q8']
+  };
+
+  // ── NAVEGACIÓN ──
+  function showSection(id) {
+    document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+    document.querySelectorAll('nav button').forEach(b => b.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+    const navBtns = document.querySelectorAll('nav button');
+    navBtns.forEach(b => {
+      if(b.getAttribute('onclick')?.includes(id)) b.classList.add('active');
+    });
+    window.scrollTo({top: 0, behavior: 'smooth'});
+  }
+
+  // ── RESPUESTAS ──
+  function checkAnswer(btn, qId, isCorrect, explanation) {
+    if (answeredQuestions.has(qId)) return;
+    answeredQuestions.add(qId);
+
+    const allBtns = document.querySelectorAll(`#${qId} .option-btn`);
+    allBtns.forEach(b => b.disabled = true);
+
+    const fb = document.getElementById(`fb-${qId}`);
+
+    if (isCorrect) {
+      btn.classList.add('correct');
+      totalCorrect++;
+      fb.className = 'feedback show ok';
+      fb.innerHTML = '🎉 ¡Correcto! ¡Excelente trabajo!';
+      if (btn.querySelector('.opt-letter')) {
+        btn.querySelector('.opt-letter').textContent = '✓';
+      }
+    } else {
+      btn.classList.add('wrong');
+      fb.className = 'feedback show fail';
+      fb.innerHTML = `❌ Esa no es. ${explanation} ¡Revisa el tema y lo lograrás! 💪`;
+      // Marcar la correcta
+      allBtns.forEach(b => {
+        if (b !== btn && !b.classList.contains('wrong')) {
+          // La correcta es la que tiene isCorrect=true, la encontramos por onclick
+          if(b.getAttribute('onclick')?.includes('true')) {
+            b.classList.add('correct');
+          }
+        }
+      });
+    }
+
+    updateScore();
+    checkBadges(qId);
+  }
+
+  function updateScore() {
+    const score = totalCorrect * POINTS_EACH;
+    document.getElementById('practiceScore').textContent = score;
+    document.getElementById('totalScore').textContent = score;
+
+    // Barra de progreso
+    const pct = (answeredQuestions.size / totalQuestions) * 100;
+    document.getElementById('progressBar').style.width = pct + '%';
+    document.getElementById('progressText').textContent =
+      `${answeredQuestions.size} / ${totalQuestions} preguntas respondidas`;
+  }
+
+  function checkBadges(qId) {
+    for (const [topic, questions] of Object.entries(topicQuestions)) {
+      if (questions.includes(qId)) {
+        const allAnswered = questions.every(q => answeredQuestions.has(q));
+        if (allAnswered) {
+          const badge = document.getElementById(`badge-${topic}`);
+          if (badge) badge.classList.add('earned');
+        }
+        break;
+      }
+    }
+  }
+</script>
+
+</body>
+</html>
